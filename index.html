@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Friday 2026 Hub — Radar Auditado de Ofertas Reais</title>
+  <meta name="description" content="Central interativa Black Friday 2026 com auditoria de lojas oficiais, histórico de 3–5 meses, links diretos de produto e cupons validados por item." />
+  <meta name="theme-color" content="#090b10" />
+  <meta property="og:title" content="Black Friday 2026 Hub — Radar Auditado de Ofertas Reais" />
+  <meta property="og:description" content="44 ofertas auditadas contra o histórico de 3 a 5 meses, links diretos de produto, fotos reais e cupons validados por item." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Glass Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Início Black Friday 2026 Hub">
+        <span class="brand-badge">BF26</span>
+        <span class="brand-text">
+          <strong>Black Friday Hub</strong>
+          <small>Radar Auditado • 8 Subagentes</small>
+        </span>
+      </a>
+
+      <!-- Spotlight Search -->
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="global-search"
+          type="search"
+          autocomplete="off"
+          placeholder="Pesquisar item, marca, loja, tamanho ou cupom..."
+          aria-label="Pesquisar itens no catálogo"
+        />
+        <button id="clear-search" class="clear-search hidden" type="button" aria-label="Limpar pesquisa">✕</button>
+        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="open-budget-btn" class="btn btn-outline btn-budget" type="button" aria-label="Abrir simulador de orçamento">
+          <span>🛒 Simulador</span>
+          <span id="cart-count-pill" class="pill-count">0</span>
+        </button>
+        <a
+          href="https://docs.google.com/spreadsheets/d/1zoAfLKy_ub6Rdq04von590mXiUyQKiIvXeSKcc_vk2s/edit"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost hide-sm"
+        >
+          Google Sheets ↗
+        </a>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="status-pills">
+          <span class="status-pill live"><span class="dot"></span> Monitoramento 5 em 5 min (27/11 00:00 BRT)</span>
+          <span class="status-pill">🛡️ 100% Lojas Oficiais &amp; RA1000</span>
+          <span class="status-pill" id="last-updated-pill">🔄 Atualizado em 25/11/2026 23:55 BRT • Links Diretos</span>
+        </div>
+        <h1>Radar Unificado Black Friday 2026</h1>
+        <p class="hero-sub">
+          Todas as ofertas auditadas contra o <strong>histórico de 3 a 5 meses</strong>, com <strong>foto real</strong>, <strong>link direto do produto</strong> e <strong>cupom validado individualmente</strong>. Arquitetura modular pronta para escalar novos departamentos.
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="countdown-card">
+          <div class="countdown-label" id="countdown-label">CONTAGEM REGRESSIVA • VIRADA BLACK FRIDAY</div>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="cd-box"><span id="cd-days">00</span><small>DIAS</small></div>
+            <div class="cd-box"><span id="cd-hours">00</span><small>HORAS</small></div>
+            <div class="cd-box"><span id="cd-mins">00</span><small>MIN</small></div>
+            <div class="cd-box"><span id="cd-secs">00</span><small>SEG</small></div>
+          </div>
+          <div class="countdown-foot">
+            <span>Orçamento alvo: <strong id="hero-budget">R$ 1.500,00</strong></span>
+            <span>Restante simulação: <strong id="hero-remaining" class="text-success">R$ 1.500,00</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento KPI Bar -->
+    <section id="kpi-bar" class="kpi-grid" aria-label="Resumo de métricas"></section>
+
+    <!-- Command & Filter Deck -->
+    <section class="filter-deck" aria-label="Filtros de catálogo">
+      <div class="deck-top">
+        <div class="macro-tabs" id="macro-tabs" role="tablist" aria-label="Macro departamentos">
+          <button role="tab" data-macro="all" class="macro-tab active" type="button">🌐 Tudo <span class="tab-badge" id="cnt-all">44</span></button>
+          <button role="tab" data-macro="roupas" class="macro-tab" type="button">👔 Roupas &amp; Academia <span class="tab-badge" id="cnt-roupas">21</span></button>
+          <button role="tab" data-macro="tech" class="macro-tab" type="button">🖥️ Tech &amp; Games <span class="tab-badge" id="cnt-tech">23</span></button>
+        </div>
+
+        <div class="deck-controls">
+          <select id="store-select" class="select-ctrl" aria-label="Filtrar por loja">
+            <option value="all">Todas as lojas</option>
+          </select>
+          <select id="sort-select" class="select-ctrl" aria-label="Ordenar ofertas">
+            <option value="price_asc">Ordenar: Menor preço c/ cupom</option>
+            <option value="drop_desc">Ordenar: Maior queda real (%)</option>
+            <option value="featured">Ordenar: Piso histórico / Destaques</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sub-department Pills -->
+      <div id="sub-pills" class="sub-pills" aria-label="Subdepartamentos"></div>
+
+      <!-- Quick Filter Chips + Price Cap -->
+      <div class="deck-bottom">
+        <div class="quick-chips" id="quick-chips">
+          <button type="button" class="chip" data-chip="highlight">🔥 Só Destaques / Piso Histórico</button>
+          <button type="button" class="chip" data-chip="under100">💸 Até R$ 100</button>
+          <button type="button" class="chip" data-chip="under300">⚡ Até R$ 300</button>
+          <button type="button" class="chip" data-chip="drop40">📉 Queda ≥ 40%</button>
+          <button type="button" class="chip" data-chip="in_cart">🛒 Selecionados</button>
+        </div>
+        <div class="price-slider-wrap">
+          <label for="max-price-slider">Preço máx.: <strong id="max-price-label">Sem limite</strong></label>
+          <input id="max-price-slider" type="range" min="50" max="3000" step="50" value="3000" />
+        </div>
+      </div>
+
+      <!-- Active Filter Feedback -->
+      <div id="results-meta" class="results-meta"></div>
+    </section>
+
+    <!-- Look Builder (Contextual for Roupas / All) -->
+    <section id="look-builder" class="look-panel">
+      <div class="look-head">
+        <div>
+          <div class="eyebrow">MONTADOR INTERATIVO • TAM. G / 42–44</div>
+          <h2>👔 Combo Esporte Fino — Casamento</h2>
+          <p>Misture peças de lojas oficiais ou compare combos completos com desconto validado.</p>
+        </div>
+        <div class="preset-btns">
+          <button type="button" class="btn btn-success-soft" data-preset="mix">🏆 Mix Campeão</button>
+          <button type="button" class="btn btn-outline-sm" data-preset="cea">C&amp;A (Testado)</button>
+          <button type="button" class="btn btn-outline-sm" data-preset="riachuelo">Riachuelo (App 35%)</button>
+          <button type="button" class="btn btn-outline-sm" data-preset="renner">Renner (Testado)</button>
+        </div>
+      </div>
+
+      <div class="look-grid">
+        <div id="slot-calca" class="look-slot"></div>
+        <div id="slot-camisa" class="look-slot"></div>
+        <div id="slot-cinto" class="look-slot"></div>
+        <div class="look-total-card">
+          <div>
+            <div class="eyebrow">TOTAL DO LOOK HOJE</div>
+            <div id="look-total" class="look-price">R$ 0,00</div>
+            <div id="look-savings" class="look-savings"></div>
+          </div>
+          <div class="look-footer">
+            <div id="look-coupons" class="look-coupons"></div>
+            <button type="button" id="add-look-to-cart" class="btn btn-primary btn-sm w-full">+ Simular Look no Orçamento</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Catalog Sections -->
+    <div id="catalog-root" class="catalog-root"></div>
+  </main>
+
+  <!-- Budget & Selection Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="budget-drawer" class="drawer" aria-label="Simulador de orçamento local" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2>🛒 Simulador de Orçamento</h2>
+        <p>Salvo apenas neste navegador • Controle oficial na Planilha Google Sheets</p>
+      </div>
+      <button id="close-budget-btn" class="btn-icon" type="button" aria-label="Fechar simulador">✕</button>
+    </div>
+
+    <div class="drawer-budget-box">
+      <label for="budget-input">Seu Orçamento Total (R$)</label>
+      <div class="budget-input-row">
+        <input id="budget-input" type="number" min="100" step="50" value="1500" />
+        <button id="clear-cart-btn" class="btn btn-ghost btn-sm" type="button">Limpar seleção</button>
+      </div>
+      <div class="budget-progress-track">
+        <div id="budget-progress-bar" class="budget-progress-bar"></div>
+      </div>
+      <div class="budget-stats">
+        <div><span>Selecionado</span><strong id="drawer-selected">R$ 0,00</strong></div>
+        <div><span>Saldo Restante</span><strong id="drawer-remaining" class="text-success">R$ 1.500,00</strong></div>
+        <div><span>Economia Real</span><strong id="drawer-savings" class="text-accent">R$ 0,00</strong></div>
+      </div>
+    </div>
+
+    <div id="drawer-items" class="drawer-items"></div>
+
+    <div class="drawer-foot">
+      <a
+        href="https://docs.google.com/spreadsheets/d/1zoAfLKy_ub6Rdq04von590mXiUyQKiIvXeSKcc_vk2s/edit"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary w-full"
+      >
+        Marcar Comprados na Planilha Oficial ↗
+      </a>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Projeto Black Friday 2026 — Radar Auditado</strong>
+        <p>Links diretos para as páginas exatas dos produtos • Fotos reais • Cupons validados por oferta • Monitoramento automático de 5 em 5 min (27/11 00:00 BRT).</p>
+      </div>
+      <a
+        href="https://docs.google.com/spreadsheets/d/1zoAfLKy_ub6Rdq04von590mXiUyQKiIvXeSKcc_vk2s/edit"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-sm"
+      >
+        Planilha Google Sheets ↗
+      </a>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
