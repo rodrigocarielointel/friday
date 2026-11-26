@@ -4,13 +4,15 @@ const STORAGE_CART = "bf26_sim_cart_v1";
 const STORAGE_BUDGET = "bf26_sim_budget_v1";
 const STORAGE_THEME = "bf26_theme_v1";
 
+const MAX_SLIDER = PROJECT_CONFIG.maxItemCap || 1000;
+
 const state = {
   macro: "all",
   sub: "all",
   store: "all",
   sort: "price_asc",
   search: "",
-  maxPrice: 3000,
+  maxPrice: MAX_SLIDER,
   chips: new Set(),
   look: { calca: "v3", camisa: "v1", cinto: "v2" },
   cart: new Set(JSON.parse(localStorage.getItem(STORAGE_CART) || "[]")),
@@ -83,6 +85,8 @@ function startCountdown() {
 function renderKPIs() {
   const roupas = PRODUCTS.filter((p) => p.macro === "roupas");
   const tech = PRODUCTS.filter((p) => p.macro === "tech");
+  const qol = PRODUCTS.filter((p) => p.macro === "qol");
+  const absurdas = PRODUCTS.filter((p) => p.macro === "absurdas");
   const pisos = PRODUCTS.filter((p) => p.isHighlight).length;
   const maxDrop = Math.max(...PRODUCTS.map(dropPct));
   const bestCombo =
@@ -93,10 +97,14 @@ function renderKPIs() {
   document.getElementById("cnt-all").textContent = PRODUCTS.length;
   document.getElementById("cnt-roupas").textContent = roupas.length;
   document.getElementById("cnt-tech").textContent = tech.length;
+  const qolEl = document.getElementById("cnt-qol");
+  if (qolEl) qolEl.textContent = qol.length;
+  const absEl = document.getElementById("cnt-absurdas");
+  if (absEl) absEl.textContent = absurdas.length;
 
   const cards = [
-    { label: "Ofertas Auditadas", val: `${PRODUCTS.length} itens`, sub: `${roupas.length} Roupas • ${tech.length} Tech/Games` },
-    { label: "Piso Histórico / Destaques", val: `${pisos} 🔥`, sub: "Validados vs. 3–5 meses" },
+    { label: "Ofertas Auditadas", val: `${PRODUCTS.length} itens`, sub: `${roupas.length} Roupas • ${tech.length} Tech • ${qol.length} QoL • ${absurdas.length} Absurdas` },
+    { label: "Piso Histórico / Destaques", val: `${pisos} 🔥`, sub: "100% abaixo de R$ 965" },
     { label: "Maior Queda Real", val: `-${maxDrop}%`, sub: "Com cupom validado + Pix" },
     { label: "Melhor Combo Esporte Fino", val: fmt(bestCombo), sub: "Calça + Camisa + Cinto (Tam. G)" },
     { label: "Links Diretos & Fotos", val: "100%", sub: `${PRODUCTS.length}/${PRODUCTS.length} páginas oficiais` },
@@ -121,7 +129,19 @@ function renderSubPills() {
   }
 
   const pills = [
-    { id: "all", label: state.macro === "roupas" ? "Todas as Roupas" : state.macro === "tech" ? "Todos Tech & Games" : "Todos os Blocos" },
+    {
+      id: "all",
+      label:
+        state.macro === "roupas"
+          ? "Todas as Roupas"
+          : state.macro === "tech"
+          ? "Todos Tech & Games"
+          : state.macro === "qol"
+          ? "Toda Qualidade de Vida"
+          : state.macro === "absurdas"
+          ? "Todas as Absurdas"
+          : "Todos os Blocos",
+    },
     ...visibleSections.map((s) => ({
       id: s.id,
       label: `${s.shortLabel} (${PRODUCTS.filter((p) => p.section === s.id).length})`,
@@ -135,7 +155,7 @@ function renderSubPills() {
     )
     .join("");
 
-  document.getElementById("look-builder").classList.toggle("hidden", state.macro === "tech");
+  document.getElementById("look-builder").classList.toggle("hidden", !["all", "roupas"].includes(state.macro));
 }
 
 function renderLookBuilder() {
@@ -188,7 +208,7 @@ function getFilteredProducts() {
     if (state.macro !== "all" && p.macro !== state.macro) return false;
     if (state.sub !== "all" && p.section !== state.sub) return false;
     if (state.store !== "all" && p.store !== state.store) return false;
-    if (state.maxPrice < 3000 && p.final > state.maxPrice) return false;
+    if (state.maxPrice < MAX_SLIDER && p.final > state.maxPrice) return false;
     if (state.chips.has("highlight") && !p.isHighlight) return false;
     if (state.chips.has("under100") && p.final > 100) return false;
     if (state.chips.has("under300") && p.final > 300) return false;
@@ -282,7 +302,7 @@ function renderCatalog() {
     state.sub !== "all" ||
     state.store !== "all" ||
     state.search.trim() !== "" ||
-    state.maxPrice < 3000 ||
+    state.maxPrice < MAX_SLIDER ||
     state.chips.size > 0;
 
   document.getElementById("results-meta").innerHTML = `
@@ -384,11 +404,11 @@ function resetFilters() {
   state.sub = "all";
   state.store = "all";
   state.search = "";
-  state.maxPrice = 3000;
+  state.maxPrice = MAX_SLIDER;
   state.chips.clear();
   document.getElementById("global-search").value = "";
   document.getElementById("store-select").value = "all";
-  document.getElementById("max-price-slider").value = "3000";
+  document.getElementById("max-price-slider").value = String(MAX_SLIDER);
   document.getElementById("max-price-label").textContent = "Sem limite";
   renderAll();
 }
@@ -427,7 +447,7 @@ document.getElementById("sort-select").addEventListener("change", (e) => {
 document.getElementById("max-price-slider").addEventListener("input", (e) => {
   const v = Number(e.target.value);
   state.maxPrice = v;
-  document.getElementById("max-price-label").textContent = v >= 3000 ? "Sem limite" : `Até ${fmt(v)}`;
+  document.getElementById("max-price-label").textContent = v >= MAX_SLIDER ? "Sem limite" : `Até ${fmt(v)}`;
   renderAll();
 });
 document.getElementById("budget-input").addEventListener("change", (e) => {
